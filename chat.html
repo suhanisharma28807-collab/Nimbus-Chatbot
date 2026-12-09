@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nimbus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- START SCREEN -->
+  <section id="landing" class="landing">
+        <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+    <div class="landing-inner">
+      <img src="logo.svg" alt="Nimbus logo" class="logo">
+      <h2>Nimbus</h2>
+      <p class="tagline">A focused companion for code, school subjects, and everyday tasks.</p>
+      <button class="start-btn" id="startBtn">Start chatting</button>
+      <span class="hint">or press Enter</span>
+    </div>
+  </section>
+
+  <!-- CHAT APP -->
+  <main class="app" id="app" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <img src="logo.svg" alt="Nimbus logo" class="avatar">
+        <div>
+          <h1>Nimbus</h1>
+          <span class="status"><span class="dot"></span>Online</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" id="themeBtn" title="Toggle theme">🌙</button>
+        <button class="btn ghost" id="clearBtn">Clear chat</button>
+      </div>
+    </header>
+
+    <nav class="chips">
+      <button class="chip" data-q="help">Help</button>
+      <button class="chip" data-q="joke">Joke</button>
+      <button class="chip" data-q="show tasks">Tasks</button>
+      <button class="chip" data-q="fact">Fact</button>
+      <button class="chip" data-q="time">Time</button>
+      <button class="chip" data-q="roadmap">Roadmap</button>
+      <button class="chip" data-q="quiz">Quiz</button>
+      <button class="chip" data-q="subjects">Subjects</button>
+    </nav>
+
+    <section id="chat" class="chat"></section>
+
+    <form id="form" class="composer">
+      <input id="input" type="text" placeholder="Ask Nimbus anything..." autocomplete="off">
+      <button class="btn send" type="submit">Send</button>
+    </form>
+  </main>
+
+  <script src="knowledge.js"></script>
+  <script src="code.js"></script>
+  <script src="quiz.js"></script>
+    <script src="ai.js"></script>
+      <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+  <script src="python.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+    // Start screen: click the button or press Enter to open the app
+    const landing = document.getElementById("landing");
+    const app = document.getElementById("app");
+
+    function startApp() {
+      landing.classList.add("gone");
+      app.hidden = false;
+      setTimeout(() => { landing.remove(); document.getElementById("input").focus(); }, 500);
+    }
+
+    document.getElementById("startBtn").addEventListener("click", startApp);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !landing.classList.contains("gone")) startApp();
+    });
+  </script>
+</body>
+</html>
