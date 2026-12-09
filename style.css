@@ -660,3 +660,100 @@ button, input { font-family: inherit; }
 .chat > * {
   flex-shrink: 0;
 }
+/* ---------- GEMINI-STYLE CHAT ---------- */
+
+/* centered reading column */
+.chat {
+  align-items: stretch;
+}
+.chat > * {
+  width: 100%;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* bot replies: plain text, no box */
+.bot {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 4px 0 !important;
+  border-radius: 0 !important;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.75;
+  transform: none !important;
+}
+.bot::before,
+.bot::after {
+  content: none !important;
+}
+.bot .time {
+  display: none;
+}
+
+/* your messages: soft rounded pill on the right */
+.user {
+  background: var(--bot) !important;
+  color: var(--text) !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 22px !important;
+  padding: 12px 18px !important;
+  max-width: 80% !important;
+  font-size: 16px;
+}
+.user:hover { transform: none !important; }
+.user .time { display: none; }
+
+/* floating input bar */
+.composer {
+  border-top: none !important;
+  background: transparent !important;
+  padding: 16px 0 24px !important;
+  justify-content: center;
+}
+.composer > * {
+  max-width: 760px;
+}
+.composer input {
+  height: 56px !important;
+  border: none !important;
+  border-radius: 28px !important;
+  background: var(--bot) !important;
+  padding: 0 24px !important;
+  font-size: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+.composer input:focus {
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.14) !important;
+}
+.send {
+  height: 56px !important;
+  border-radius: 28px !important;
+  padding: 0 26px !important;
+  background: var(--accent) !important;
+  box-shadow: none !important;
+}
+
+/* quieter top bar and chips */
+.topbar {
+  border-bottom: none !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+.topbar::after { display: none; }
+.chips {
+  justify-content: center;
+  border-bottom: none !important;
+}
+.chip {
+  border-color: transparent !important;
+  background: var(--bot) !important;
+}
+/* user pill: fit the text, not the full width */
+.chat > .user {
+  width: auto !important;
+  align-self: flex-end;
+}
