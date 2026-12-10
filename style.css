@@ -418,3 +418,19 @@ button, input { font-family: inherit; }
   .landing h2 { font-size: 40px; }
   .landing-inner { padding: 36px 28px; }
 }
+/* ---------- FIX: CHAT SCROLLS, INPUT STAYS ON SCREEN ---------- */
+.app {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.main {
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.chat {
+  min-height: 0;
+  overflow-y: auto;
+}
