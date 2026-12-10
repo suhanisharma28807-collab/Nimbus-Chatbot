@@ -303,6 +303,7 @@ document.querySelectorAll(".chip").forEach(btn => {
 });
 
 clearBtn.addEventListener("click", () => {
+  clearHistory();
   chat.innerHTML = "";
   addMessage("Chat cleared! What's next? 🙂", "bot");
 });
