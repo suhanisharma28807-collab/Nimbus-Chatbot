@@ -16,51 +16,78 @@ function clearHistory() {
 
 async function askAI(question) {
   if (!aiKey) {
-    return "I don't know that yet 🤔 To let me answer anything, get a free key from Google AI Studio and type:\nkey YOUR_KEY_HERE";
+    return "I can't answer that yet 🙂 To unlock AI answers, get a free key from Google AI Studio and type:\nkey YOUR_KEY_HERE";
   }
 
   chatHistory.push({ role: "user", text: question });
 
-  // Send only the recent part of the conversation
   let contents = chatHistory.slice(-MAX_TURNS * 2).map(m => ({
     role: m.role,
     parts: [{ text: m.text }]
   }));
-  // The conversation must start with a user message
   while (contents.length && contents[0].role !== "user") contents.shift();
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 30000);
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${AI_MODEL}:generateContent?key=${aiKey}`;
+  const body = JSON.stringify({
+    systemInstruction: {
+      parts: [{ text: "You are Nimbus, a friendly study companion for a 19-year-old Indian engineering student. Format answers like ChatGPT: start with a one-line summary, use **bold** for key terms, use bullet points for lists, and keep it short and clear." }]
+    },
+    contents
+  });
 
-  try {
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${AI_MODEL}:generateContent?key=${aiKey}`,
-      {
+  const MAX_TRIES = 3;
+  let problem = "";
+
+  for (let attempt = 1; attempt <= MAX_TRIES; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 60000);
+
+    try {
+      const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: {
-            parts: [{ text: "You are Nimbus, a friendly study companion for a 19-year-old Indian engineering student. Format answers like ChatGPT: start with a one-line summary, use **bold** for key terms, use bullet points for lists of points, and keep it short and clear." }]
-          },
-          contents
-        }),
+        body,
         signal: controller.signal
+      });
+
+      // Google is busy: wait a bit, then try again
+      if (res.status === 503 || res.status === 429) {
+        problem = "busy";
+        clearTimeout(timer);
+        await new Promise(r => setTimeout(r, attempt * 3000));
+        continue;
       }
-    );
 
-    if (!res.ok) throw new Error("HTTP " + res.status);
+      // Key is wrong or blocked: tell the user exactly that
+      if (res.status === 400 || res.status === 403) {
+        problem = "key";
+        break;
+      }
 
-    const data = await res.json();
-    const answer = data.candidates[0].content.parts[0].text;
-    chatHistory.push({ role: "model", text: answer });
-    return answer;
-  } catch (err) {
-    chatHistory.pop(); // drop the question that failed, so it isn't sent again
-    if (err.name === "AbortError") {
-      return "Took too long 😕 Try again in a moment.";
+      if (!res.ok) throw new Error("HTTP " + res.status);
+
+      const data = await res.json();
+      const answer = data.candidates[0].content.parts[0].text;
+      chatHistory.push({ role: "model", text: answer });
+      return answer;
+    } catch (err) {
+      problem = err.name === "AbortError" ? "slow" : "network";
+      await new Promise(r => setTimeout(r, attempt * 2000));
+    } finally {
+      clearTimeout(timer);
     }
-    return "Couldn't reach the AI right now 😕 (" + err.message + "). Check your key and internet, then try again.";
-  } finally {
-    clearTimeout(timer);
   }
+
+  chatHistory.pop(); // remove the question that didn't get an answer
+
+  if (problem === "busy") {
+    return "Google's AI is busy right now 😊 This is normal and only lasts a few minutes. Wait a minute, then ask me again. Nothing is wrong with your setup.";
+  }
+  if (problem === "key") {
+    return "Your AI key doesn't seem to work 🔑 Create a new key in Google AI Studio, then type:\nkey YOUR_NEW_KEY";
+  }
+  if (problem === "slow") {
+    return "This answer is taking longer than usual ⏳ Try the same question again in a minute.";
+  }
+  return "I couldn't connect just now 📶 Check that your internet is working, then ask again.";
 }
