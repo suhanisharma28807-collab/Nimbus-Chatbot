@@ -452,3 +452,18 @@ button, input { font-family: inherit; }
 .bot::before {
   border-radius: 50%;
 }
+/* ---------- RICH TEXT IN BOT REPLIES ---------- */
+.bot p { margin: 0 0 6px; }
+.bot p:last-of-type { margin-bottom: 0; }
+.bot strong { font-weight: 600; color: var(--text); }
+.bot em { font-style: italic; }
+.bot ul { margin: 6px 0 8px 18px; padding: 0; }
+.bot li { margin: 4px 0; line-height: 1.6; }
+.bot .gap { height: 8px; }
+.bot code {
+  font-family: "Consolas", monospace;
+  font-size: 13px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--panel);
+}

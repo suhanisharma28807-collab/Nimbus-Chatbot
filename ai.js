@@ -40,7 +40,7 @@ async function askAI(question) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           systemInstruction: {
-            parts: [{ text: "You are Nimbus, a friendly study companion for a 19-year-old Indian engineering student. Keep answers short, clear and simple. Use bullet points only when they help. Use the earlier messages in this conversation for context." }]
+            parts: [{ text: "You are Nimbus, a friendly study companion for a 19-year-old Indian engineering student. Format answers like ChatGPT: start with a one-line summary, use **bold** for key terms, use bullet points for lists of points, and keep it short and clear." }]
           },
           contents
         }),

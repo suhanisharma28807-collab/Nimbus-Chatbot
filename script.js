@@ -115,7 +115,12 @@ function timeNow() {
 function addMessage(text, who) {
   const div = document.createElement("div");
   div.className = "msg " + who;
-  div.textContent = text;
+
+  if (who === "bot") {
+    div.innerHTML = renderMarkdown(text); // bot replies get bold, bullets, etc.
+  } else {
+    div.textContent = text;               // your own messages stay plain
+  }
 
   const t = document.createElement("div");
   t.className = "time";
@@ -123,10 +128,9 @@ function addMessage(text, who) {
   div.appendChild(t);
 
   chat.appendChild(div);
-    if (who === "bot") playPing();
+  if (who === "bot") playPing();
   chat.scrollTop = chat.scrollHeight;
 }
-
 function showTyping() {
   const el = document.createElement("div");
   el.className = "typing";
@@ -279,7 +283,7 @@ async function send(message) {
 
   const reply = getReply(message);
   if (reply !== null) {
-    setTimeout(() => {
+        setTimeout(() => {
       typing.remove();
       addMessage(reply, "bot");
     }, 600);
@@ -309,3 +313,59 @@ clearBtn.addEventListener("click", () => {
 });
 
 addMessage("Hey! Nimbus ✨ Tap a chip below or type 'help' to see everything I can do.", "bot");
+// ---------- TYPING EFFECT ----------
+function typeMessage(text, who = "bot") {
+  return new Promise((resolve) => {
+    const div = document.createElement("div");
+    div.className = "msg " + who;
+    const body = document.createElement("div");
+    body.className = "body";
+    div.appendChild(body);
+    const t = document.createElement("div");
+    t.className = "time";
+    t.textContent = timeNow();
+    div.appendChild(t);
+    chat.appendChild(div);
+
+    // Split into words so it types word by word
+    const words = text.split(/(\s+)/);
+    let i = 0;
+    const timer = setInterval(() => {
+      body.textContent += words[i] || "";
+      i++;
+      chat.scrollTop = chat.scrollHeight;
+      if (i >= words.length) {
+        clearInterval(timer);
+        playPing();
+        resolve();
+      }
+    }, 35);
+  });
+}
+// ---------- MARKDOWN RENDERER (bold, bullets, code) ----------
+function renderMarkdown(raw) {
+  // Escape HTML first so nothing unsafe gets through
+  const esc = raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  const inline = (t) => t
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*(.+?)\*/g, "<em>$1</em>");
+
+  const out = [];
+  let inList = false;
+
+  for (const line of esc.split("\n")) {
+    const bullet = line.match(/^\s*(?:[*\-•]|\d+\.)\s+(.*)$/);
+    if (bullet) {
+      if (!inList) { out.push("<ul>"); inList = true; }
+      out.push("<li>" + inline(bullet[1]) + "</li>");
+      continue;
+    }
+    if (inList) { out.push("</ul>"); inList = false; }
+    if (line.trim() === "") out.push('<div class="gap"></div>');
+    else out.push("<p>" + inline(line) + "</p>");
+  }
+  if (inList) out.push("</ul>");
+  return out.join("");
+}
