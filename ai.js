@@ -1,4 +1,5 @@
 // ---------- AI BRAIN (Google Gemini, with conversation memory) ----------
+const WORKER_URL = "https://nimbus-ai.suhanisharma28807.workers.dev";
 const AI_MODEL = "gemini-flash-latest";
 let aiKey = localStorage.getItem("nimbus-ai-key") || "";
 
@@ -15,10 +16,7 @@ function clearHistory() {
 }
 
 async function askAI(question) {
-  if (!aiKey) {
-    return "I can't answer that yet 🙂 To unlock AI answers, get a free key from Google AI Studio and type:\nkey YOUR_KEY_HERE";
-  }
-
+ 
   chatHistory.push({ role: "user", text: question });
 
   let contents = chatHistory.slice(-MAX_TURNS * 2).map(m => ({
@@ -27,7 +25,7 @@ async function askAI(question) {
   }));
   while (contents.length && contents[0].role !== "user") contents.shift();
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${AI_MODEL}:generateContent?key=${aiKey}`;
+  const url = WORKER_URL;
   const body = JSON.stringify({
     systemInstruction: {
       parts: [{ text: "You are Nimbus, a friendly study companion for a 19-year-old Indian engineering student. Format answers like ChatGPT: start with a one-line summary, use **bold** for key terms, use bullet points for lists, and keep it short and clear." }]
