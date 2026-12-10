@@ -13,7 +13,7 @@
 
   <!-- START SCREEN -->
   <section id="landing" class="landing">
-        <div class="glow glow-1"></div>
+    <div class="glow glow-1"></div>
     <div class="glow glow-2"></div>
     <div class="glow glow-3"></div>
     <div class="landing-inner">
@@ -25,46 +25,63 @@
     </div>
   </section>
 
-  <!-- CHAT APP -->
-  <main class="app" id="app" hidden>
-    <header class="topbar">
-      <div class="brand">
-        <img src="logo.svg" alt="Nimbus logo" class="avatar">
-        <div>
-          <h1>Nimbus</h1>
-          <span class="status"><span class="dot"></span>Online</span>
+  <!-- APP -->
+  <div class="app" id="app" hidden>
+
+    <aside class="sidebar">
+      <div class="side-brand">
+        <img src="logo.svg" alt="" class="side-logo">
+        <h3>Nimbus</h3>
+        <p>Always here to help</p>
+      </div>
+
+      <nav class="side-nav">
+        <button class="nav-item" id="clearBtn">New Chat</button>
+        <button class="nav-item chip" data-q="show tasks">Tasks</button>
+        <button class="nav-item chip" data-q="quiz">Quiz</button>
+        <button class="nav-item chip" data-q="subjects">Subjects</button>
+        <button class="nav-item chip" data-q="roadmap">Roadmap</button>
+        <button class="nav-item chip" data-q="fact">Fun Facts</button>
+        <button class="nav-item chip" data-q="help">Help</button>
+      </nav>
+
+      <div class="side-wave"></div>
+      <div class="side-foot">
+        <p>Ask anything...</p>
+        <p>Get instant answers.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="brand">
+          <img src="logo.svg" alt="" class="avatar">
+          <div>
+            <h1>Nimbus</h1>
+            <span class="status"><span class="dot"></span>Online</span>
+          </div>
         </div>
-      </div>
-      <div class="actions">
-        <button class="btn ghost" id="themeBtn" title="Toggle theme">🌙</button>
-        <button class="btn ghost" id="clearBtn">Clear chat</button>
-      </div>
-    </header>
+        <button class="theme-toggle" id="themeBtn" title="Toggle theme">🌙</button>
+      </header>
 
-    <nav class="chips">
-      <button class="chip" data-q="help">Help</button>
-      <button class="chip" data-q="joke">Joke</button>
-      <button class="chip" data-q="show tasks">Tasks</button>
-      <button class="chip" data-q="fact">Fact</button>
-      <button class="chip" data-q="time">Time</button>
-      <button class="chip" data-q="roadmap">Roadmap</button>
-      <button class="chip" data-q="quiz">Quiz</button>
-      <button class="chip" data-q="subjects">Subjects</button>
-    </nav>
+      <section id="chat" class="chat"></section>
 
-    <section id="chat" class="chat"></section>
+      <form id="form" class="composer">
+        <button type="button" class="attach" title="Attachments coming soon">📎</button>
+        <input id="input" type="text" placeholder="Type a message..." autocomplete="off">
+        <button class="send" type="submit" aria-label="Send">➤</button>
+      </form>
+    </main>
 
-    <form id="form" class="composer">
-      <input id="input" type="text" placeholder="Ask Nimbus anything..." autocomplete="off">
-      <button class="btn send" type="submit">Send</button>
-    </form>
-  </main>
+  </div>
 
   <script src="knowledge.js"></script>
+  <script src="knowledge2.js"></script>
+  <script src="knowledge3.js"></script>
   <script src="code.js"></script>
   <script src="quiz.js"></script>
-    <script src="ai.js"></script>
-      <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+  <script src="ai.js"></script>
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
   <script src="python.js"></script>
   <script src="script.js"></script>
 
