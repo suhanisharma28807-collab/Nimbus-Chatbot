@@ -434,3 +434,21 @@ button, input { font-family: inherit; }
   min-height: 0;
   overflow-y: auto;
 }
+/* ---------- CAPSULE BUBBLES ---------- */
+.bot,
+.user {
+  border-radius: 999px !important;
+  padding: 14px 26px 12px !important;
+}
+
+.bot {
+  border-radius: 28px !important;
+}
+
+.user {
+  border-radius: 28px !important;
+}
+
+.bot::before {
+  border-radius: 50%;
+}
