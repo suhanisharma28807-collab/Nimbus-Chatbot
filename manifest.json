@@ -1,0 +1,13 @@
+{
+  "name": "Nimbus",
+  "short_name": "Nimbus",
+  "description": "Your AI study companion",
+  "start_url": "chat.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d0e14",
+  "theme_color": "#5b4bd6",
+  "icons": [
+    { "src": "logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
