@@ -280,7 +280,8 @@ async function send(message) {
     addMessage("🐍 Output:\n" + output, "bot");
     return;
   }
-
+   const guessed = guessCommand(message);
+  if (guessed) message = guessed;
   const reply = getReply(message);
   if (reply !== null) {
         setTimeout(() => {
