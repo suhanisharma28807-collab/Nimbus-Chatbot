@@ -4,17 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nimbus</title>
-    <link rel="icon" type="image/svg+xml" href="logo.svg">
-      <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#5b4bd6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
-  <script>
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
-  </script>
 <body>
 
   <!-- START SCREEN -->
@@ -49,7 +46,6 @@
         <button class="nav-item chip" data-q="roadmap">Roadmap</button>
         <button class="nav-item chip" data-q="fact">Fun Facts</button>
         <button class="nav-item chip" data-q="help">Help</button>
-                <button class="nav-item" id="aboutBtn">About</button>
       </nav>
 
       <div class="side-wave"></div>
@@ -90,42 +86,10 @@
   <script src="ai.js"></script>
   <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
   <script src="python.js"></script>
-    <!-- ABOUT MODAL -->
-  <div class="modal" id="aboutModal" hidden>
-    <div class="modal-card">
-      <button class="modal-close" id="closeAbout" aria-label="Close">✕</button>
-      <img src="logo.svg" alt="Nimbus logo" class="modal-logo">
-      <h2>About Nimbus</h2>
-      <p class="modal-lead">A minimal AI study companion for school subjects, coding, and everyday tasks.</p>
+  <script src="script.js?v=2"></script>
 
-      <h3>Built by</h3>
-      <p>Suhani Sharma, 1st-year engineering student, BTech in CSE (IoT) at BCE Bakhtiyarpur.</p>
-
-      <h3>What it does</h3>
-      <ul>
-        <li>Answers school questions from Class 1 to 12</li>
-        <li>Explains coding concepts in C, C++, Python, Java and JavaScript</li>
-        <li>Runs Python and JavaScript right in the chat</li>
-        <li>Quizzes, tasks, timer, and fun facts</li>
-        <li>Answers almost anything else with Google Gemini AI</li>
-      </ul>
-
-      <h3>Built with</h3>
-      <p>HTML, CSS, JavaScript, Pyodide, Google Gemini, Cloudflare Workers, GitHub Pages.</p>
-
-      <p class="modal-foot">Source code on GitHub: Nimbus-Chatbot</p>
-    </div>
-  </div>
-    <script src="script.js?v=2"></script>
-
-  
+  <script>
     // Start screen: click the button or press Enter to open the app
-      <script>
-    const aboutModal = document.getElementById("aboutModal");
-    document.getElementById("aboutBtn").addEventListener("click", () => { aboutModal.hidden = false; });
-    document.getElementById("closeAbout").addEventListener("click", () => { aboutModal.hidden = true; });
-    aboutModal.addEventListener("click", (e) => { if (e.target === aboutModal) aboutModal.hidden = true; });
-  </script>
     const landing = document.getElementById("landing");
     const app = document.getElementById("app");
 
@@ -139,6 +103,8 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !landing.classList.contains("gone")) startApp();
     });
+
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
   </script>
 </body>
 </html>
