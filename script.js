@@ -168,6 +168,7 @@ function handleCommand(raw) {
 
   if (lower === "help") return helpText;
   if (lower === "roadmap") return roadmap;
+    if (isOriginQuestion(lower)) return originReply;
     if (lower === "py") return "🐍 Type: py print(2 + 3)\nKeep it to one line, like py print('hi').";
     if (lower.startsWith("key ")) {
     const key = text.slice(4).trim();
@@ -385,4 +386,10 @@ function guessCommand(message) {
   if (/\bfun facts?\b/.test(t)) return "fact";
   if (/\bhelp\b/.test(t)) return "help";
   return null;
+}
+// ---------- ORIGIN / CREATOR INFO ----------
+const originReply = "👋 Nimbus was built by Suhani Sharma, a 1st-year engineering student. She created this study companion to help with school subjects, coding, and everyday tasks, and it's open on her GitHub as Nimbus-Chatbot. ☁️";
+
+function isOriginQuestion(text) {
+  return /suhani|founder|creator|who (built|made|created|developed|designed)|who('s| is) behind|who made nimbus|who is nimbus|origin of (this|nimbus)/i.test(text);
 }
