@@ -59,30 +59,7 @@ const input = document.getElementById("input");
 const clearBtn = document.getElementById("clearBtn");
 const themeBtn = document.getElementById("themeBtn");
 
-// ---------- THEME (light / dark) ----------
-const root = document.documentElement;
-const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)");
 
-function applyTheme(theme) {
-  root.setAttribute("data-theme", theme);
-  themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
-  themeBtn.title = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
-}
-
-function toggleTheme() {
-  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  applyTheme(next);
-  localStorage.setItem("mybot-theme", next);
-  return next;
-}
-
-applyTheme(localStorage.getItem("mybot-theme") || (systemPrefersDark.matches ? "dark" : "light"));
-themeBtn.addEventListener("click", toggleTheme);
-themeBtn.addEventListener("click", () => {
-  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  document.documentElement.setAttribute("data-theme", next);
-  localStorage.setItem("mybot-theme", next);
-});
 // ---------- SOUND (generated in code, no files) ----------
 let soundOn = localStorage.getItem("nimbus-sound") !== "off";
 let audioCtx = null;
@@ -393,3 +370,22 @@ const originReply = "👋 Nimbus was built by Suhani Sharma, a 1st-year engineer
 function isOriginQuestion(text) {
   return /suhani|founder|creator|who (built|made|created|developed|designed)|who('s| is) behind|who made nimbus|who is nimbus|origin of (this|nimbus)/i.test(text);
 }
+// ---------- THEME (light / dark) ----------
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  themeBtn.textContent = theme === "light" ? "🌙" : "☀️";
+  themeBtn.title = theme === "light" ? "Switch to dark mode" : "Switch to light mode";
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute("data-theme") || "dark";
+  const next = current === "dark" ? "light" : "dark";
+  applyTheme(next);
+  localStorage.setItem("nimbus-theme", next);
+}
+
+themeBtn.addEventListener("click", toggleTheme);
+
+// Use the saved choice, otherwise the phone/laptop setting
+const savedTheme = localStorage.getItem("nimbus-theme");
+applyTheme(savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
