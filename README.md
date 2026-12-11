@@ -24,7 +24,6 @@ Open the live demo and type:
 - `quiz`
 - `py print(2 + 3)`
 - `run console.log(2 + 3)`
-- `who is Suhani Sharma`
 
 No API key is needed to use the app. The AI runs through a secure Cloudflare Worker, so the key is never shown to visitors.
 
