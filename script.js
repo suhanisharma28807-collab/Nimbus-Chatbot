@@ -369,3 +369,19 @@ function renderMarkdown(raw) {
   if (inList) out.push("</ul>");
   return out.join("");
 }
+// ---------- UNDERSTAND NATURAL WORDS ----------
+function guessCommand(message) {
+  const t = message.toLowerCase().trim();
+  if (quizState) return null; // don't interfere while a quiz is running
+  if (t.startsWith("add ") || t.startsWith("done") || t.startsWith("timer") ||
+      t.startsWith("py ") || t.startsWith("run ") || t.startsWith("key ")) return null;
+
+  if (/\btasks?\b/.test(t)) return "show tasks";
+  if (/\bquiz\b/.test(t)) return "quiz";
+  if (/\bjokes?\b/.test(t)) return "joke";
+  if (/\broadmap\b/.test(t)) return "roadmap";
+  if (/\bsubjects?\b/.test(t)) return "subjects";
+  if (/\bfun facts?\b/.test(t)) return "fact";
+  if (/\bhelp\b/.test(t)) return "help";
+  return null;
+}
