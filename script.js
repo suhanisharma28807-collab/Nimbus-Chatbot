@@ -370,22 +370,38 @@ const originReply = "👋 Nimbus was built by Suhani Sharma, a 1st-year engineer
 function isOriginQuestion(text) {
   return /suhani|founder|creator|who (built|made|created|developed|designed)|who('s| is) behind|who made nimbus|who is nimbus|origin of (this|nimbus)/i.test(text);
 }
-// ---------- THEME (light / dark) ----------
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-  themeBtn.textContent = theme === "light" ? "🌙" : "☀️";
-  themeBtn.title = theme === "light" ? "Switch to dark mode" : "Switch to light mode";
+// ---------- THEME: LIGHT / DARK / AUTO (follows time of day) ----------
+const THEME_MODES = ["light", "dark", "auto"];
+const THEME_ICONS = { light: "☀️", dark: "🌙", auto: "🕒" };
+const THEME_NAMES = {
+  light: "Light mode",
+  dark: "Dark mode",
+  auto: "Auto: light from 6 AM to 6 PM, dark at night"
+};
+
+function timeBasedTheme() {
+  const hour = new Date().getHours();
+  return hour >= 6 && hour < 18 ? "light" : "dark";
 }
 
-function toggleTheme() {
-  const current = document.documentElement.getAttribute("data-theme") || "dark";
-  const next = current === "dark" ? "light" : "dark";
+function applyTheme(mode) {
+  const actual = mode === "auto" ? timeBasedTheme() : mode;
+  document.documentElement.setAttribute("data-theme", actual);
+  themeBtn.textContent = THEME_ICONS[mode];
+  themeBtn.title = THEME_NAMES[mode] + " (click to change)";
+}
+
+function cycleTheme() {
+  const current = localStorage.getItem("nimbus-theme-mode") || "auto";
+  const next = THEME_MODES[(THEME_MODES.indexOf(current) + 1) % THEME_MODES.length];
+  localStorage.setItem("nimbus-theme-mode", next);
   applyTheme(next);
-  localStorage.setItem("nimbus-theme", next);
 }
 
-themeBtn.addEventListener("click", toggleTheme);
+themeBtn.addEventListener("click", cycleTheme);
+applyTheme(localStorage.getItem("nimbus-theme-mode") || "auto");
 
-// Use the saved choice, otherwise the phone/laptop setting
-const savedTheme = localStorage.getItem("nimbus-theme");
-applyTheme(savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+// In Auto mode, check the time every minute so the switch happens on its own
+setInterval(() => {
+  if ((localStorage.getItem("nimbus-theme-mode") || "auto") === "auto") applyTheme("auto");
+}, 60000);
