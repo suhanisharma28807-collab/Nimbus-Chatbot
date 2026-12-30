@@ -90,6 +90,7 @@ function timeNow() {
 }
 
 function addMessage(text, who) {
+    recordMessage(text, who);
   const div = document.createElement("div");
   div.className = "msg " + who;
 
@@ -285,11 +286,6 @@ document.querySelectorAll(".chip").forEach(btn => {
   btn.addEventListener("click", () => send(btn.dataset.q));
 });
 
-clearBtn.addEventListener("click", () => {
-  clearHistory();
-  chat.innerHTML = "";
-  addMessage("Chat cleared! What's next? 🙂", "bot");
-});
 
 addMessage("Hey! Nimbus ✨ Tap a chip below or type 'help' to see everything I can do.", "bot");
 // ---------- TYPING EFFECT ----------
@@ -405,3 +401,93 @@ applyTheme(localStorage.getItem("nimbus-theme-mode") || "auto");
 setInterval(() => {
   if ((localStorage.getItem("nimbus-theme-mode") || "auto") === "auto") applyTheme("auto");
 }, 60000);
+// ---------- CHAT HISTORY ----------
+const CHATS_KEY = "nimbus-chats";
+let currentChatId = null;
+
+function getChats() {
+  return JSON.parse(localStorage.getItem(CHATS_KEY) || "[]");
+}
+
+function saveChats(chats) {
+  localStorage.setItem(CHATS_KEY, JSON.stringify(chats));
+}
+
+// Save every message. A chat is only created once the user sends something.
+function recordMessage(text, who) {
+  const chats = getChats();
+  let entry = chats.find(c => c.id === currentChatId);
+
+  if (!entry) {
+    if (who !== "user") return; // don't save the greeting on its own
+    entry = { id: Date.now().toString(), title: "New chat", messages: [] };
+    currentChatId = entry.id;
+    chats.unshift(entry);
+  }
+
+  entry.messages.push({ text, who, time: timeNow() });
+  if (who === "user" && entry.title === "New chat") {
+    entry.title = text.length > 32 ? text.slice(0, 32) + "…" : text;
+  }
+  if (chats.length > 30) chats.length = 30; // keep the latest 30 chats
+
+  saveChats(chats);
+  renderHistory();
+}
+
+// Build one message bubble, the same way addMessage does
+function buildBubble(text, who, time) {
+  const div = document.createElement("div");
+  div.className = "msg " + who;
+  if (who === "bot") div.innerHTML = renderMarkdown(text);
+  else div.textContent = text;
+
+  const t = document.createElement("div");
+  t.className = "time";
+  t.textContent = time || timeNow();
+  div.appendChild(t);
+  return div;
+}
+
+function renderHistory() {
+  const list = document.getElementById("historyList");
+  const chats = getChats();
+  list.innerHTML = "";
+
+  if (chats.length === 0) {
+    list.innerHTML = '<div class="history-empty">No chats yet</div>';
+    return;
+  }
+
+  chats.forEach(c => {
+    const btn = document.createElement("button");
+    btn.className = "history-item" + (c.id === currentChatId ? " active" : "");
+    btn.textContent = c.title;
+    btn.title = c.title;
+    btn.addEventListener("click", () => openChat(c.id));
+    list.appendChild(btn);
+  });
+}
+
+function openChat(id) {
+  const saved = getChats().find(c => c.id === id);
+  if (!saved) return;
+
+  currentChatId = id;
+  clearHistory(); // start the AI memory fresh for the reopened chat
+  chat.innerHTML = "";
+  saved.messages.forEach(m => chat.appendChild(buildBubble(m.text, m.who, m.time)));
+  chat.scrollTop = chat.scrollHeight;
+  renderHistory();
+}
+
+function startNewChat() {
+  currentChatId = null;
+  clearHistory();
+  chat.innerHTML = "";
+  chat.appendChild(buildBubble("Chat cleared! What's next? 🙂", "bot"));
+  renderHistory();
+}
+
+clearBtn.addEventListener("click", startNewChat);
+renderHistory();
