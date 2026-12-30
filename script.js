@@ -90,7 +90,7 @@ function timeNow() {
 }
 
 function addMessage(text, who) {
-    recordMessage(text, who);
+      try { recordMessage(text, who); } catch (e) { console.warn("History error:", e); }
   const div = document.createElement("div");
   div.className = "msg " + who;
 
@@ -450,6 +450,7 @@ function buildBubble(text, who, time) {
 }
 
 function renderHistory() {
+    if (!document.getElementById("historyList")) return;
   const list = document.getElementById("historyList");
   const chats = getChats();
   list.innerHTML = "";
